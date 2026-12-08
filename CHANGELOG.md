@@ -1,8 +1,28 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/commerce-syndication-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.5-alpha - 2026-12-08
+
+### Changed
+
+- Requires `phil/safe-http` 0.3.0-alpha and `phil/url` 0.1.6-alpha, released beside this version; earlier versions are
+  no longer accepted.
+- The tests give their instants in UTC, as the mock clocks do: run outside UTC, a signed message seemed hours old and
+  was refused with a 400.
+
+### Security
+
+- `SyndicationWebhookController` reads a partner's notification with `RequestBody::read()` of phil/safe-http: a
+  `Content-Length` that declares more than `MAX_BYTES` is answered `413` before a byte is read and before the signature
+  is checked, where the body was read to one byte past the limit first; a body without a length, or longer than its
+  length says, is still read to one byte past it and no further.
+- Requires `phil/commerce-bundle` 0.5.5-alpha, whose payment webhook refuses a body declared too long before reading it,
+  and whose messages no longer copy a client address; earlier versions are no longer accepted.
 
 ## 0.1.4-alpha - 2026-12-01
 

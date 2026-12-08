@@ -82,6 +82,19 @@ final class HttpTest extends TestCase
         self::assertSame(400, $controller(Request::create('/', 'POST', content: str_repeat(' ', SyndicationWebhookController::MAX_BYTES)), 'supplier')->getStatusCode());
     }
 
+    public function testALengthDeclaredPastTheLimitIsRefusedUnread(): void
+    {
+        [$controller] = $this->controller(0);
+        $stream = fopen('php://temp', 'r+');
+        self::assertIsResource($stream);
+        fwrite($stream, '{}');
+        rewind($stream);
+        $request = Request::create('/syndication/supplier', 'POST', server: ['CONTENT_LENGTH' => (string) (SyndicationWebhookController::MAX_BYTES + 1)], content: $stream);
+
+        self::assertSame(413, $controller($request, 'supplier')->getStatusCode());
+        self::assertSame(0, ftell($stream));
+    }
+
     public function testTheTransportPostsToAPublicHostAndAnswersTheStatus(): void
     {
         $transport = $this->transport([new MockResponse('', ['http_code' => 202])]);
@@ -194,7 +207,7 @@ final class HttpTest extends TestCase
 
     private function request(string $id, string $body): Request
     {
-        $headers = new Signer()->sign(WebhookId::fromString($id), WebhookTimestamp::fromDateTime(new DateTimeImmutable('2026-11-03 10:00:00')), $body, Partners::supplierKey())->toArray();
+        $headers = new Signer()->sign(WebhookId::fromString($id), WebhookTimestamp::fromDateTime(new DateTimeImmutable('2026-11-03 10:00:00 UTC')), $body, Partners::supplierKey())->toArray();
         $server = [];
 
         foreach ($headers as $name => $value) {
