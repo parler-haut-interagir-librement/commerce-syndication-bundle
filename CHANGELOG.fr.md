@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c4a3dd05e03f11341c9f2b230b51f9e263f1bbd81b1791e8032408b45a914d49 -->
+<!-- phil-dev source-sha256=8546caf104f8a60c1b82d21451e1783d078de2256519cd46e782640d3e401318 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,13 @@ Tous les changements notables de `phil/commerce-syndication-bundle` sont consign
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.6-alpha - 2026-12-11
 
-La prochaine version est la 0.1.5-alpha.
+### Modifié
+
+- Accepte `phil/safe-http` 0.4, la version mineure qu'ouvre sa branche principale, en plus de la 0.3.
+
+## 0.1.5-alpha - 2026-12-08
 
 ### Modifié
 
