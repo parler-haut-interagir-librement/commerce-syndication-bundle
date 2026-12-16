@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8546caf104f8a60c1b82d21451e1783d078de2256519cd46e782640d3e401318 -->
+<!-- phil-dev source-sha256=17d7e0f20d628946ba46e7db19d51132817725812fa43f38ff40018d95428f38 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,37 @@
 Tous les changements notables de `phil/commerce-syndication-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-16
+
+### Modifié
+
+- `PartnerReturnRepository::lockReturnsOf()` est ajoutée : un stockage propre à l'application l'implémente.
+  `request()` de `PartnerReturns` s'appelle dans une transaction, qui enregistre aussi le retour ; sur Doctrine, elle
+  lève `TransactionRequiredException` hors d'une transaction.
+- `SyndicationWebhookController` applique chaque message dans une transaction qui lui est propre, par
+  `EntityManagerInterface::wrapInTransaction()`, vidée et validée, ou annulée quand le message est refusé.
+- Exige `phil/ddd-bundle` 0.4, `phil/money` 0.2, `phil/safe-http` 0.5 et `phil/url` 0.2, les versions mineures publiées
+  le 2026-12-15, et aucune plus ancienne.
+- Accepte `phil/standard-webhooks` 0.2, la version mineure publiée le 2026-12-16, comme la 0.1.
+
+### Sécurité
+
+- La borne des unités qu'un retour peut prendre n'était pas atomique : deux retours d'une même commande admis en même
+  temps lisaient chacun les retours antérieurs avant que l'autre soit enregistré, et prenaient ensemble plus que la
+  commande n'en contenait, avec le crédit correspondant. `PartnerReturns` verrouille désormais l'écriture de la commande
+  au registre (`SELECT … FOR UPDATE`) avant de relire ses retours par une lecture avec verrou, qui voit ce que les
+  autres transactions ont validé même sous les lectures répétables de MySQL ; le second retour attend le premier, puis
+  le compte.
+- Exige `symfony/http-foundation` en 8.2.2 : les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur
+  les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/http-foundation` `CVE-2026-149603`
+  (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`,
+  `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267`.
+- Exige `phil/commerce-bundle` 0.5.8-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/ddd-bundle` 0.4.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/safe-http` 0.5.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
 
 ## 0.1.6-alpha - 2026-12-11
 

@@ -6,6 +6,34 @@ All notable changes to `phil/commerce-syndication-bundle` will be documented in 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-16
+
+### Changed
+
+- `PartnerReturnRepository::lockReturnsOf()` is added: a store of the application's own implements it. `request()`
+  of `PartnerReturns` is called inside a transaction, which also records the return; on Doctrine, it throws
+  `TransactionRequiredException` outside one.
+- `SyndicationWebhookController` applies each message in a transaction of its own, through
+  `EntityManagerInterface::wrapInTransaction()`, flushed and committed, or rolled back when it is refused.
+- Requires `phil/ddd-bundle` 0.4, `phil/money` 0.2, `phil/safe-http` 0.5 and `phil/url` 0.2, the minor versions
+  published on 2026-12-15, and no earlier ones.
+- Accepts `phil/standard-webhooks` 0.2, the minor version published on 2026-12-16, as well as 0.1.
+
+### Security
+
+- The bound on the units a return may take was not atomic: two returns of the same order admitted at once each read
+  the earlier returns before the other was recorded, and together took more than the order held, with a credit to
+  match. `PartnerReturns` now locks the order's entry in the ledger (`SELECT … FOR UPDATE`) before reading its returns
+  again by a locking read, which sees what other transactions committed even under the repeatable reads of MySQL; the
+  second return waits for the first, then counts it.
+- Requires `symfony/http-foundation` 8.2.2: the security releases of Symfony of 2026-12-16 fix the advisories on the
+  earlier versions, which are no longer accepted. The advisories fixed: `symfony/http-foundation` `CVE-2026-149603`
+  (high), `CVE-2026-149628` (high), `CVE-2026-151726` (high), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`,
+  `CVE-2026-151222` and `CVE-2026-150267`.
+- Requires `phil/commerce-bundle` 0.5.8-alpha, its latest security release; earlier versions are no longer accepted.
+- Requires `phil/ddd-bundle` 0.4.1-alpha, its latest security release; earlier versions are no longer accepted.
+- Requires `phil/safe-http` 0.5.1-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.6-alpha - 2026-12-11
 
 ### Changed
