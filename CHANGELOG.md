@@ -6,6 +6,16 @@ All notable changes to `phil/commerce-syndication-bundle` will be documented in 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-18
+
+### Changed
+
+- Requires `phil/ddd` 0.1 and `phil/ddd-bundle` 0.5: the domain errors, identifiers and events of the bundle come
+  from `Phil\Ddd\…` (`DomainError`, `InvalidValue`…) instead of `Phil\DddBundle\Domain\…`, with no alias. An
+  application that catches them by their former names changes its `use`.
+- Requires `phil/commerce-bundle` 0.6, the minor version released with it, and no earlier one.
+- Accepts `phil/url` 0.3, the minor version its main branch opens, as well as 0.2.
+
 ## 0.2.0-alpha - 2026-12-16
 
 ### Changed
