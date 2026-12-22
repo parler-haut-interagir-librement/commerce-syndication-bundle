@@ -6,6 +6,13 @@ All notable changes to `phil/commerce-syndication-bundle` will be documented in 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-22
+
+### Fixed
+
+- The claim of a message and the delay before its next attempt last the time set around a change of time, when the clock
+  runs in a timezone that has one: it was an hour off.
+
 ## 0.3.0-alpha - 2026-12-18
 
 ### Changed
