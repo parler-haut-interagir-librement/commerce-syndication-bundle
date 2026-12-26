@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e4484156ae376a88e60e705b3b81e509f132fbd72e5b37f2edecad6e10443610 -->
+<!-- phil-dev source-sha256=aa2efce7b639c5d1659829e188ef63fb5c509e4e34e93cf99184a3cc5627f1db -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `phil/commerce-syndication-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.2-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/commerce-bundle` 0.7, la version mineure qu'ouvre sa branche principale, ainsi que 0.6.
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
 
 ## 0.3.1-alpha - 2026-12-22
 
