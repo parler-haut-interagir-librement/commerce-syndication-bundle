@@ -6,6 +6,30 @@ All notable changes to `phil/commerce-syndication-bundle` will be documented in 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-29
+
+### Security
+
+- **Migration.** On MySQL and MariaDB, the ledger entry, the parcels and the returns of the order `A-1` are no longer
+  found for `a-1` of the same partner, and two parcels or two returns whose numbers differ by case are both kept:
+  `BinaryKeysListener` gives these numbers the `utf8mb4_bin` collation in the three tables. See [Upgrading to
+  0.4](doc/installation.md#upgrading-to-04).
+- Requires `phil/commerce-bundle` 0.8, and no longer accepts the versions before it, where MySQL and MariaDB took two
+  orders whose numbers differ by case for one. Run its migration on MySQL and MariaDB.
+
+### Fixed
+
+- On MariaDB 11.6.2 and later, the second of two returns of the same order received at once is recorded or refused as on
+  MySQL and PostgreSQL, instead of failing with the error 1020: the webhook applies the message again, five times at
+  most, when the lock of the order was lost, before anything was recorded or handed to a handler.
+
+### Changed
+
+- `SyndicationWebhookController` receives the core's `RetriedTransaction` in place of the entity manager; the container
+  gives it. **Replace** `wrapInTransaction()` around `PartnerReturns::request()` by `RetriedTransaction::run()`: on
+  MariaDB, the lock now throws the core's `LockLost`.
+- Accepts `phil/ddd-bundle` 0.6, the minor version its main branch opens, as well as 0.5.
+
 ## 0.3.2-alpha - 2026-12-26
 
 ### Changed

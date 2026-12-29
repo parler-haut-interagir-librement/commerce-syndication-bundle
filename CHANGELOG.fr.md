@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=aa2efce7b639c5d1659829e188ef63fb5c509e4e34e93cf99184a3cc5627f1db -->
+<!-- phil-dev source-sha256=127bb6647a9a30e8f7493fe6cfe5f542ed76c3af39b9f99d8d1edbc54efb7c29 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,31 @@
 Tous les changements notables de `phil/commerce-syndication-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-29
+
+### Sécurité
+
+- **Migration.** Sur MySQL et MariaDB, l'écriture, les colis et les retours de la commande `A-1` ne sont plus trouvés
+  pour `a-1` du même partenaire, et deux colis ou deux retours dont les numéros diffèrent par la casse sont gardés
+  tous les deux : `BinaryKeysListener` donne à ces numéros la collation `utf8mb4_bin` dans les trois tables. Voir
+  [Mise à niveau vers la 0.4](doc/fr/installation.md#mise-à-niveau-vers-la-04).
+- Demande `phil/commerce-bundle` 0.8, et n'accepte plus les versions antérieures, où MySQL et MariaDB prenaient l'une pour
+  l'autre deux commandes dont les numéros diffèrent par la casse. Exécutez sa migration sur MySQL et MariaDB.
+
+### Corrigé
+
+- Sur MariaDB 11.6.2 et plus récent, le second de deux retours de la même commande reçus en même temps est enregistré ou
+  refusé comme sur MySQL et PostgreSQL, au lieu d'échouer avec l'erreur 1020 : le webhook applique de nouveau le
+  message, cinq fois au plus, quand le verrou de la commande a été perdu, avant que rien ne soit enregistré ni remis à
+  un gestionnaire.
+
+### Modifié
+
+- `SyndicationWebhookController` reçoit le `RetriedTransaction` du noyau à la place du gestionnaire d'entités ; le
+  conteneur le lui donne. **Remplacez** `wrapInTransaction()` autour de `PartnerReturns::request()` par
+  `RetriedTransaction::run()` : sur MariaDB, le verrou lance maintenant le `LockLost` du noyau.
+- Accepte `phil/ddd-bundle` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.
 
 ## 0.3.2-alpha - 2026-12-26
 
