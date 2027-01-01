@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=127bb6647a9a30e8f7493fe6cfe5f542ed76c3af39b9f99d8d1edbc54efb7c29 -->
+<!-- phil-dev source-sha256=51880fab422435d1ba9ab3aadf8115dded3edd24ec4a48e67099703f17fe1373 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/commerce-syndication-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.1-alpha - 2027-01-01
+
+### Modifié
+
+- Accepte `phil/ddd-bundle` 0.7, la version mineure qu'ouvre sa branche principale, ainsi que 0.5 et 0.6.
+- Accepte `phil/commerce-bundle` 0.9, la version mineure qu'ouvre sa branche principale, ainsi que 0.8.
+
+### Corrigé
+
+- Le nom d'un partenaire de plus de 255 caractères est refusé : il atteignait la colonne, que la base refusait par une
+  erreur, ou que MySQL coupait sans rien dire hors de son mode strict.
 
 ## 0.4.0-alpha - 2026-12-29
 
